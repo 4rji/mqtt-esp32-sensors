@@ -6,15 +6,23 @@ The default view is a full-screen floor plan. Only room names appear inside the 
 
 ## Screenshots
 
+### Full-screen floor plan
+
+![ESPresense full-screen floor plan](full-screen.png)
+
 ### Detailed dashboard
 
 ![ESPresense terminal dashboard with room layout, receiver status and signal comparison](dashboard.png)
 
 The supplied screenshot shows the detailed view. The default full-screen view hides the telemetry panels and room details.
 
+### Previous dashboard design
+
+![Previous ESPresense dashboard design](dashboard-old.png)
+
 ### Floor plan reference
 
-![Original house floor plan with office, bedroom, kitchen, cozy and detached garage](map.png)
+<img src="map.png" alt="Original house floor plan with office, bedroom, kitchen, cozy and detached garage" width="60%">
 
 The terminal map adapts this reference into an upright layout with a detached garage. It estimates a room, not an exact position within the house.
 
