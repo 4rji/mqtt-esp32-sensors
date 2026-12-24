@@ -1,0 +1,28 @@
+{
+  "mqtt": {
+    "host": "127.0.0.1",
+    "port": 1883,
+    "credentials_file": "/etc/espresense-dashboard/dashboard-auth.json"
+  },
+  "rooms": [
+    "office",
+    "bedroom",
+    "kitchen",
+    "garage"
+  ],
+  "aliases": {},
+  "allowlist": [],
+  "presence": {
+    "alpha": 0.35,
+    "stale_seconds": 30,
+    "node_timeout": 120,
+    "hysteresis_db": 6,
+    "hold_seconds": 8,
+    "retention_seconds": 600,
+    "max_devices": 256,
+    "max_nodes": 32,
+    "history_length": 32
+  },
+  "refresh_seconds": 1.0,
+  "tracked_device": ""
+}

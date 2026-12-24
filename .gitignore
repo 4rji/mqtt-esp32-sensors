@@ -1,0 +1,16 @@
+# Runtime configuration and credentials
+config.json
+config.json.bak.*
+private/
+.env
+.env.*
+
+# Local environments and generated files
+.venv/
+__pycache__/
+*.py[cod]
+*.bak.*
+*.log
+.coverage
+.pytest_cache/
+.DS_Store
