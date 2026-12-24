@@ -38,9 +38,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
             self.model.floorOnly.toggle()
             return nil
         }
-        if model.settings.validationError == nil {
-            if model.settings.autoConnect { model.connect() }
-        } else { showSettings() }
+        if model.settings.validationError == nil && model.settings.autoConnect { model.connect() }
         if ProcessInfo.processInfo.arguments.contains("--ui-smoke-test") {
             DispatchQueue.main.asyncAfter(deadline: .now() + 2) { [weak self] in
                 self?.settingsWindow?.close()

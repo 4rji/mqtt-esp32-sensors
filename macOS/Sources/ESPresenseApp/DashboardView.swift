@@ -128,9 +128,9 @@ struct HomeView: View {
                 HStack(alignment: .top, spacing: 28) {
                     PlanStage(room: model.currentRoom, focused: false) { model.floorOnly = true }
                         .frame(maxWidth: .infinity, maxHeight: .infinity)
-                    ScrollView(showsIndicators: false) {
-                        TrackingView(model: model, settingsAction: settingsAction)
-                            .frame(height: max(geometry.size.height, 430))
+                    ScrollView {
+                        TrackingView(model: model, settingsAction: settingsAction, compact: geometry.size.height < 450)
+                            .frame(height: max(geometry.size.height, geometry.size.height < 450 ? 360 : 450))
                     }.frame(width: 272)
                 }
             }
@@ -151,6 +151,11 @@ struct PlanStage: View {
     let room: String?
     let focused: Bool
     let focusAction: () -> Void
+    private var caption: String {
+        guard let room else { return "Waiting for a room detection" }
+        return FloorRoom.all.contains(where: { $0.id == room })
+            ? "\(room.capitalized) highlighted" : "\(room.capitalized) · outside this floor plan"
+    }
 
     var body: some View {
         ZStack {
@@ -171,7 +176,7 @@ struct PlanStage: View {
                     Spacer()
                     HStack(spacing: 7) {
                         Circle().fill(room.map(RoomPalette.color) ?? Color.white.opacity(0.3)).frame(width: 6, height: 6)
-                        Text(room.map { "\($0.capitalized) highlighted" } ?? "Waiting for a room detection")
+                        Text(caption)
                             .font(.system(size: 11)).foregroundStyle(Color.white.opacity(0.65))
                         Spacer()
                         Text("ROOM VIEW").tracking(1.5).font(.system(size: 9, weight: .medium)).foregroundStyle(Color.white.opacity(0.3))
@@ -209,11 +214,12 @@ private struct PlanGrid: Shape {
 struct TrackingView: View {
     @ObservedObject var model: AppModel
     let settingsAction: () -> Void
+    var compact = false
     @Environment(\.colorScheme) private var scheme
     private var tint: Color { model.currentRoom.map(RoomPalette.color) ?? (scheme == .dark ? DashboardStyle.mint : DashboardStyle.ink) }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 12) {
+        VStack(alignment: .leading, spacing: compact ? 8 : 12) {
             HStack(spacing: 8) {
                 Text("PRESENCE").tracking(2).font(.system(size: 10, weight: .semibold)).foregroundStyle(.secondary)
                 Spacer()
@@ -241,7 +247,7 @@ struct TrackingView: View {
             }
             Rectangle().fill(Color.primary.opacity(0.08)).frame(height: 1)
             if model.readings.isEmpty {
-                VStack(alignment: .leading, spacing: 14) {
+                VStack(alignment: .leading, spacing: compact ? 10 : 14) {
                     Text(model.connected ? "Listening for your device" : "Your space is ready")
                         .font(.system(size: 16, weight: .medium))
                     Text(model.settings.trackedDevice.isEmpty ? "Choose a device to see its room and live signal." : "The map lights up when a receiver detects your device.")
@@ -256,7 +262,7 @@ struct TrackingView: View {
                     }
                 }.padding(.top, 2)
             } else {
-                VStack(alignment: .leading, spacing: 14) {
+                VStack(alignment: .leading, spacing: compact ? 10 : 14) {
                     HStack {
                         Text("Signal nearby").font(.system(size: 14, weight: .semibold))
                         Spacer()
@@ -270,16 +276,18 @@ struct TrackingView: View {
             Spacer(minLength: 0)
             if let distance = model.readings.first?.1.distance {
                 HStack(alignment: .firstTextBaseline, spacing: 6) {
-                    Text(String(format: "%.1f", distance)).font(.system(size: 30, weight: .light, design: .rounded)).monospacedDigit()
+                    Text(String(format: "%.1f", distance)).font(.system(size: compact ? 24 : 30, weight: .light, design: .rounded)).monospacedDigit()
                     Text("m").font(.callout).foregroundStyle(.secondary)
                     Spacer()
                     Text("From strongest\nreceiver").font(.system(size: 10)).foregroundStyle(.secondary).multilineTextAlignment(.trailing)
                 }
             }
-            HStack(alignment: .top, spacing: 8) {
-                Image(systemName: "menubar.rectangle").padding(.top, 1)
-                Text("Close the window. Your room stays in the menu bar.").fixedSize(horizontal: false, vertical: true)
-            }.font(.system(size: 10)).foregroundStyle(.secondary).lineSpacing(3)
+            if !compact {
+                HStack(alignment: .top, spacing: 8) {
+                    Image(systemName: "menubar.rectangle").padding(.top, 1)
+                    Text("Close the window. Your room stays in the menu bar.").fixedSize(horizontal: false, vertical: true)
+                }.font(.system(size: 10)).foregroundStyle(.secondary).lineSpacing(3)
+            }
         }.padding(.vertical, 8).frame(maxHeight: .infinity, alignment: .top)
     }
 }

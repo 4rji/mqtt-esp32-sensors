@@ -19,7 +19,7 @@ struct DevicesView: View {
             HStack(alignment: .top) {
                 PageHeading(title: "Devices", subtitle: "Select a device to follow it on the map and in the menu bar.")
                 Spacer()
-            }.padding(26)
+            }.padding(30)
             HStack(spacing: 16) {
                 HStack(spacing: 6) {
                     Image(systemName: "magnifyingglass").foregroundStyle(.secondary)
@@ -33,9 +33,8 @@ struct DevicesView: View {
                     .frame(maxWidth: 320)
                 Toggle("Recent only", isOn: $recentOnly).toggleStyle(.checkbox)
                 Spacer()
-                Text("\(rows.count) devices").font(.caption).foregroundStyle(.secondary)
-            }.padding(.horizontal, 26).padding(.bottom, 16)
-            Divider()
+                Text("\(rows.count) device\(rows.count == 1 ? "" : "s")").font(.caption).foregroundStyle(.secondary)
+            }.padding(.horizontal, 30).padding(.bottom, 20)
             Table(rows, selection: selection, sortOrder: $sortOrder) {
                 TableColumn("Device", value: \.label) { device in
                     HStack(spacing: 10) {
@@ -69,6 +68,7 @@ struct DevicesView: View {
                     Text(relativeAge(model.now - device.seen)).monospacedDigit().foregroundStyle(.secondary)
                 }.width(min: 75, ideal: 90)
             }
+            .tableStyle(.inset(alternatesRowBackgrounds: false))
             .overlay {
                 if rows.isEmpty {
                     VStack(spacing: 0) {
@@ -78,6 +78,8 @@ struct DevicesView: View {
                     }.allowsHitTesting(!model.connected)
                 }
             }
+            .clipShape(RoundedRectangle(cornerRadius: 16))
+            .padding(.horizontal, 30).padding(.bottom, 24)
         }
     }
     private func strongest(_ device: Device) -> Reading? {
@@ -96,7 +98,7 @@ struct ReceiversView: View {
                 }
                 Label("Additional receivers appear here when they publish to your broker.", systemImage: "info.circle")
                     .font(.callout).foregroundStyle(.secondary)
-            }.padding(26)
+            }.padding(30)
         }
     }
 }
@@ -133,20 +135,25 @@ struct ActivityView: View {
     @ObservedObject var model: AppModel
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
-            PageHeading(title: "Activity", subtitle: "Recent detections, room changes and connection events.").padding(26)
+            PageHeading(title: "Activity", subtitle: "Recent detections, room changes and connection events.").padding(30)
             if model.engine.events.isEmpty {
                 EmptyState(symbol: "clock.arrow.circlepath", title: "Nothing here yet", detail: "Events will appear as your receivers detect devices.")
             } else {
-                List(model.engine.events) { event in
-                    HStack(alignment: .center, spacing: 14) {
-                        Image(systemName: event.text.contains("→") ? "arrow.left.arrow.right" : event.text.contains("MQTT") ? "network" : "dot.radiowaves.left.and.right")
-                            .font(.callout).foregroundStyle(.tint)
-                            .frame(width: 32, height: 32).background(Color.accentColor.opacity(0.07), in: Circle())
-                        Text(event.text).font(.callout).textSelection(.enabled)
-                        Spacer()
-                        Text(event.time, style: .time).font(.caption.monospacedDigit()).foregroundStyle(.secondary)
-                    }.padding(.vertical, 7)
-                }.listStyle(.inset)
+                ScrollView {
+                    LazyVStack(spacing: 0) {
+                        ForEach(model.engine.events) { event in
+                            HStack(alignment: .center, spacing: 16) {
+                                Image(systemName: event.text.contains("→") ? "arrow.left.arrow.right" : event.text.contains("MQTT") ? "network" : "dot.radiowaves.left.and.right")
+                                    .font(.callout).foregroundStyle(.secondary)
+                                    .frame(width: 36, height: 36).background(Color.primary.opacity(0.04), in: Circle())
+                                Text(event.text).font(.callout).textSelection(.enabled)
+                                Spacer()
+                                Text(event.time, style: .time).font(.caption.monospacedDigit()).foregroundStyle(.secondary)
+                            }.padding(.vertical, 14)
+                            Rectangle().fill(Color.primary.opacity(0.06)).frame(height: 1).padding(.leading, 52)
+                        }
+                    }.padding(.horizontal, 30).padding(.bottom, 24)
+                }
             }
         }
     }
