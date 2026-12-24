@@ -14,3 +14,8 @@ __pycache__/
 .coverage
 .pytest_cache/
 .DS_Store
+
+# Native macOS build products; app settings stay in Application Support.
+macOS/.build/
+macOS/build/
+macOS/.swiftpm/

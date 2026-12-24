@@ -32,6 +32,35 @@ Follow [QUICKSTART.md](QUICKSTART.md) for a fresh installation. Run the installe
 
 Examples throughout this guide use the absolute installation path `/opt/mqtt-esp32-sensors`. Installing in an ordinary user's home directory also works. The installer resolves the actual path and uses it in the service definition.
 
+## Native macOS app
+
+The repository also includes a standalone SwiftUI/AppKit client for macOS 13 or later. It connects directly to the same MQTT broker and does not require Python or a broker on the Mac. It uses only Apple system frameworks, with no third-party package dependencies.
+
+Build it with Apple's Command Line Tools or Xcode. Using the example checkout path:
+
+```bash
+/opt/mqtt-esp32-sensors/macOS/build.sh
+open '/opt/mqtt-esp32-sensors/macOS/build/ESPresense Dashboard.app'
+```
+
+Open **Settings** and enter the broker hostname/IP, port, username and password. Use the read-only dashboard MQTT account rather than a receiver account. Enable TLS only when connecting to a TLS-enabled broker; certificate validation uses the system trust store. Save and connect, then choose a detected device or enter its stable identifier.
+
+The native window opens on **Home**, with a resizable sidebar for **Devices**, **Receivers** and **Activity**, a standard macOS toolbar, a sortable device table and settings grouped into **Connection**, **Tracking** and **Presence** tabs. It follows the Mac's light or dark appearance. The room map uses a distinct accent for each room and highlights the selected device's estimated room. RSSI history and receiver health appear in separate panels.
+
+Press **F** (outside text fields), **Shift-Command-F**, or the toolbar's focus button to show only the floor plan. Closing the window keeps MQTT running and shows the selected device's current room in the macOS menu bar. Click that menu to reopen the dashboard, change settings, connect/disconnect or quit. A disconnected broker displays **Offline**; a selected device without a fresh room displays **Away**. The app does not claim an exact position within a room.
+
+If macOS blocks the connection, enable **ESPresense Dashboard** in **System Settings → Privacy & Security → Local Network**. The app detects local-network permission failures, shows guidance, and retries after permission is granted. See [Apple's local network access instructions](https://support.apple.com/guide/mac-help/mchla4f49138/mac).
+
+Connection settings, including the password, are saved in the app's own local Application Support directory, not in Keychain or the application bundle. The directory is restricted to its owner (0700), and the settings JSON file is restricted to its owner (0600). The password is stored as plain text in that private file and is never included in the UI's telemetry, logs or repository. The Settings password field is masked. Closing the window is different from quitting; automatic connection happens when the app is launched, and no login item is installed.
+
+The Swift code ports the Python estimator's smoothing, expiration, hysteresis and bounded history. Its MQTT subscriber supports authenticated MQTT 3.1.1 over TCP/TLS, QoS 0/1 reception, keepalive, reconnect and resubscription. It only subscribes to the three dashboard streams and never reads enrollment configuration. The packaged app is locally ad-hoc signed; distribution with Developer ID signing/notarization is a separate step.
+
+Swift Testing unit tests (Swift 6 or newer), a local MQTT fixture and the private-stdin MQTT integration probe are included. To run unit tests from the example checkout:
+
+```bash
+swift test --package-path /opt/mqtt-esp32-sensors/macOS --disable-xctest
+```
+
 ## Features
 
 - Full-screen floor plan, detailed house view, devices, room comparisons, events and receiver status.
@@ -44,7 +73,7 @@ Examples throughout this guide use the absolute installation path `/opt/mqtt-esp
 - Separate authenticated MQTT accounts with topic restrictions. Credentials and enrollment keys are excluded from the interface and application logs.
 - Offline operation after installation, with no database for presence history.
 
-The runtime uses Python 3.10+, Paho MQTT 2.x and Rich. It does not require a desktop, X11, a browser, Docker, Home Assistant or a cloud service. The installer prefers Debian packages and creates a private virtual environment only when the packaged Python dependencies are incompatible.
+The Raspberry Pi runtime uses Python 3.10+, Paho MQTT 2.x and Rich. It does not require a desktop, X11, a browser, Docker, Home Assistant or a cloud service. The Linux installer prefers Debian packages and creates a private virtual environment only when the packaged Python dependencies are incompatible.
 
 ## ESP32 MQTT settings
 

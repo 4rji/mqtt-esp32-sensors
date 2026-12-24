@@ -58,3 +58,14 @@ python3 /opt/mqtt-esp32-sensors/dashboard.py
 If the installer created a virtual environment, use `/opt/mqtt-esp32-sensors/.venv/bin/python` in place of `python3`.
 
 See [README.md](README.md) for screenshots, all keyboard controls, password changes, additional nodes, configuration and troubleshooting.
+
+## Optional: use the native macOS client
+
+On a Mac with Apple's Command Line Tools installed, build the native app from your checkout. Using the same example checkout path:
+
+```bash
+/opt/mqtt-esp32-sensors/macOS/build.sh
+open '/opt/mqtt-esp32-sensors/macOS/build/ESPresense Dashboard.app'
+```
+
+In **Settings**, enter the Pi broker address, port and read-only dashboard account credentials, then click **Save & Connect**. Choose your phone from the detections to follow it. Settings are saved locally by the app; Keychain is not used. Close the window to keep the room name in the menu bar, or choose **Quit** from that menu to stop the app. The Linux installer is not needed on the Mac.
