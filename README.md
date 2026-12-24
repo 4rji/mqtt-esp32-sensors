@@ -39,15 +39,15 @@ The repository also includes a standalone SwiftUI/AppKit client for macOS 13 or 
 Build it with Apple's Command Line Tools or Xcode. Using the example checkout path:
 
 ```bash
-/opt/mqtt-esp32-sensors/macOS/build.sh
+/opt/mqtt-esp32-sensors/build.sh
 open '/opt/mqtt-esp32-sensors/macOS/build/ESPresense Dashboard.app'
 ```
 
 Open **Settings** and enter the broker hostname/IP, port, username and password. Use the read-only dashboard MQTT account rather than a receiver account. Enable TLS only when connecting to a TLS-enabled broker; certificate validation uses the system trust store. Save and connect, then choose a detected device or enter its stable identifier.
 
-The native window opens on **Home**, with a resizable sidebar for **Devices**, **Receivers** and **Activity**, a standard macOS toolbar, a sortable device table and settings grouped into **Connection**, **Tracking** and **Presence** tabs. It follows the Mac's light or dark appearance. The room map uses a distinct accent for each room and highlights the selected device's estimated room. RSSI history and receiver health appear in separate panels.
+The native window opens on **Home**, with an expansive architectural floor plan, room-colored presence, nearby signal history and a compact receiver strip. Top navigation switches between **Home**, **Devices**, **Receivers** and **Activity**. The drawing preserves the original room layout, with schematic furniture, walls and doorways; it is not a measured floor plan. Only room names appear inside the drawing. The surrounding interface follows the Mac's light or dark appearance. Connection and tracking settings live in a separate window, opened with **Command-comma** or the sliders button.
 
-Press **F** (outside text fields), **Shift-Command-F**, or the toolbar's focus button to show only the floor plan. Closing the window keeps MQTT running and shows the selected device's current room in the macOS menu bar. Click that menu to reopen the dashboard, change settings, connect/disconnect or quit. A disconnected broker displays **Offline**; a selected device without a fresh room displays **Away**. The app does not claim an exact position within a room.
+Press **F** (outside text fields), **Shift-Command-F**, or the map's expand button to show only the floor plan. Closing the window keeps MQTT running and shows the selected device's current room in the macOS menu bar. Click that menu to reopen the dashboard, change settings, connect/disconnect or quit. A disconnected broker displays **Offline**; a selected device without a fresh room displays **Away**. The app does not claim an exact position within a room.
 
 If macOS blocks the connection, enable **ESPresense Dashboard** in **System Settings → Privacy & Security → Local Network**. The app detects local-network permission failures, shows guidance, and retries after permission is granted. See [Apple's local network access instructions](https://support.apple.com/guide/mac-help/mchla4f49138/mac).
 

@@ -55,7 +55,8 @@ final class AppModel: ObservableObject {
 
     var selected: Device? { engine.devices[DisplaySafety.identifier(settings.trackedDevice)] }
     var selectedLabel: String {
-        selected?.label ?? (settings.trackedDevice.isEmpty ? "Choose a device" : DisplaySafety.identifier(settings.trackedDevice))
+        selected?.label ?? settings.presence.aliases[DisplaySafety.identifier(settings.trackedDevice)].map { DisplaySafety.text($0, limit: 48) }
+            ?? (settings.trackedDevice.isEmpty ? "Choose a device" : DisplaySafety.identifier(settings.trackedDevice))
     }
     var currentRoom: String? {
         guard connected, let device = selected, let room = device.room,

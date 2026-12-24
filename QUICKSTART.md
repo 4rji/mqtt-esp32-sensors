@@ -64,7 +64,7 @@ See [README.md](README.md) for screenshots, all keyboard controls, password chan
 On a Mac with Apple's Command Line Tools installed, build the native app from your checkout. Using the same example checkout path:
 
 ```bash
-/opt/mqtt-esp32-sensors/macOS/build.sh
+/opt/mqtt-esp32-sensors/build.sh
 open '/opt/mqtt-esp32-sensors/macOS/build/ESPresense Dashboard.app'
 ```
 

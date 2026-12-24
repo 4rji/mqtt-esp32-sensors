@@ -49,7 +49,10 @@ struct DevicesView: View {
                 }.width(min: 160, ideal: 250)
                 TableColumn("Room") { device in
                     if let room = device.room {
-                        Text(room.capitalized).foregroundStyle(RoomPalette.color(room))
+                        HStack(spacing: 6) {
+                            Circle().fill(RoomPalette.color(room)).frame(width: 5, height: 5)
+                            Text(room.capitalized)
+                        }
                     } else { Text("Away").foregroundStyle(.secondary) }
                 }.width(min: 75, ideal: 95)
                 TableColumn("Signal") { device in
