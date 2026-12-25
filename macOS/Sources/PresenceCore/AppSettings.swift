@@ -57,5 +57,13 @@ public struct SettingsStore {
         // Atomic writes are inside the owner-only directory, including temporary files.
         try data.write(to: file, options: .atomic)
         try manager.setAttributes([.posixPermissions: 0o600], ofItemAtPath: file.path)
+        #if os(iOS)
+        // This foreground-only client does not need credentials while the phone is locked.
+        try manager.setAttributes([.protectionKey: FileProtectionType.complete], ofItemAtPath: file.path)
+        var privateDirectory = directory
+        var resourceValues = URLResourceValues()
+        resourceValues.isExcludedFromBackup = true
+        try privateDirectory.setResourceValues(resourceValues)
+        #endif
     }
 }

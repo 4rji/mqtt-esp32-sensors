@@ -25,7 +25,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
     private let toggleItem = NSMenuItem(title: "Connect", action: #selector(toggleConnection), keyEquivalent: "")
 
     func applicationDidFinishLaunching(_ notification: Notification) {
-        NSApp.applicationIconImage = NSImage(systemSymbolName: "house.fill", accessibilityDescription: "ESPresense Dashboard")
         configureMenus()
         model.onUpdate = { [weak self] in self?.updateStatus() }
         updateStatus()

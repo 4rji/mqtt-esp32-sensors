@@ -19,3 +19,9 @@ __pycache__/
 macOS/.build/
 macOS/build/
 macOS/.swiftpm/
+
+# iPhone build products and personal Xcode state.
+iOS/build/
+iOS/DerivedData/
+xcuserdata/
+*.xcuserstate

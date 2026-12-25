@@ -1,10 +1,18 @@
 import Foundation
 import Network
 
+@MainActor
+public protocol MQTTTransport: AnyObject {
+    var onStatus: ((String, Bool) -> Void)? { get set }
+    var onMessage: ((String, Data, Bool) -> Void)? { get set }
+    func start(settings: AppSettings)
+    func stop()
+}
+
 /// A bounded, read-only MQTT 3.1.1 subscriber using Apple's TCP/TLS stack.
 /// All state is main-actor isolated. No topics, payloads or credentials are logged.
 @MainActor
-public final class MQTTClient {
+public final class MQTTClient: MQTTTransport {
     public var onStatus: ((String, Bool) -> Void)?
     public var onMessage: ((String, Data, Bool) -> Void)?
     private var connection: NWConnection?
@@ -65,7 +73,7 @@ public final class MQTTClient {
                         self.phase = "connack"
                         self.deadline = self.now + 10
                         self.send(try MQTTCodec.connect(username: settings.username, password: settings.password,
-                                                       clientID: "espdash-mac-" + UUID().uuidString.prefix(8)))
+                                                       clientID: "espdash-" + UUID().uuidString.prefix(12)))
                         self.receive(token: token)
                     } catch { self.fail("Check connection settings", retry: false) }
                 case .failed, .waiting:

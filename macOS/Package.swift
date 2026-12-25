@@ -3,8 +3,9 @@ import PackageDescription
 
 let package = Package(
     name: "ESPresenseDashboard",
-    platforms: [.macOS(.v13)],
+    platforms: [.macOS(.v13), .iOS(.v17)],
     products: [
+        .library(name: "PresenceCore", targets: ["PresenceCore"]),
         .executable(name: "ESPresenseDashboard", targets: ["ESPresenseApp"]),
         .executable(name: "PresenceProbe", targets: ["PresenceProbe"])
     ],

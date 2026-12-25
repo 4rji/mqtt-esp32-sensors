@@ -25,7 +25,7 @@ enum RoomPalette {
         case "kitchen": return Color(red: 0.89, green: 0.63, blue: 0.32)
         case "cozy": return Color(red: 0.88, green: 0.51, blue: 0.60)
         case "garage": return Color(red: 0.36, green: 0.76, blue: 0.65)
-        default: return DashboardStyle.mint
+        default: return Color(red: 0.49, green: 0.89, blue: 0.76)
         }
     }
     static func fill(_ room: String) -> Color {

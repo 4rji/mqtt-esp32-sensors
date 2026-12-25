@@ -61,6 +61,36 @@ Swift Testing unit tests (Swift 6 or newer), a local MQTT fixture and the privat
 swift test --package-path /opt/mqtt-esp32-sensors/macOS --disable-xctest
 ```
 
+## iPhone app
+
+The `iOS` directory contains a simpler SwiftUI companion for **iPhone with iOS 17 or later**: a room-colored floor plan, current room, device picker, receiver status and a small signal comparison. Tap the expand button for a map-only view. Connection settings stay in a separate sheet. It uses the same `PresenceCore` library and floor-plan source as the Mac app, without third-party dependencies or a separate backend.
+
+Open `/opt/mqtt-esp32-sensors/iOS/ESPresense.xcodeproj` in full Xcode, choose the **ESPresense** scheme and an iPhone simulator or your connected iPhone. For a physical phone, select your signing team and a unique bundle identifier in **Signing & Capabilities**. Xcode manages development signing; Command Line Tools alone cannot build iOS apps. See [Apple's device setup instructions](https://developer.apple.com/documentation/xcode/running-your-app-on-simulated-or-physical-devices).
+
+For an unsigned simulator build, using the same example checkout path:
+
+```bash
+/opt/mqtt-esp32-sensors/iOS/build.sh
+```
+
+The script also accepts `device release` for an unsigned device build; that output cannot be installed until it is signed. The root build script continues to build the Mac app.
+
+In the iPhone app, enter the reachable MQTT server address, port, dashboard username and password. Allow Local Network access when prompted. Select a detected phone or beacon, or enter its stable device ID and friendly name. The app does not enroll devices or make the iPhone advertise as a beacon.
+
+| Connection | Server settings |
+| --- | --- |
+| Home Wi-Fi | Pi LAN IP, current MQTT port (normally 1883), dashboard credentials |
+| VPN | Connect the VPN on the iPhone first. Use the same LAN IP when the VPN routes to that subnet, or another address on which the broker actually listens. Keep the same port and credentials. |
+| Remote/cloud broker | Reachable hostname, TLS enabled, the broker's TLS port (commonly 8883), and a read-only subscriber account. The ESP32 nodes must publish there, or an explicitly configured broker bridge must forward their telemetry. |
+
+The app supports MQTT 3.1.1 over TCP/TLS, including normal certificate validation; it does not accept WebSocket URLs. The address field takes a hostname or IP without `mqtt://` or `https://`. Changing an address alone does not configure VPN routes, broker listeners, cloud forwarding or a bridge. No server configuration, firewall rule, internet exposure or cloud account is created by this app. Use the VPN for the existing unencrypted LAN listener; a public remote endpoint needs authenticated TLS.
+
+Unlike the Mac menu bar app, the iPhone client closes MQTT in the background and reconnects on return. Old presence is cleared, and the map waits for fresh telemetry. There is no background monitoring, push notification service or cloud history. This follows [Apple's scene lifecycle](https://developer.apple.com/documentation/swiftui/scenephase/background).
+
+Credentials are saved inside the app's sandbox, **not Keychain**. The settings file uses iOS complete file protection, owner-only permissions and exclusion from device backups. Removing the app removes its settings; reinstalling requires entering them again. On-device storage, permissions and VPN routing still require verification on a real iPhone.
+
+The shared Swift tests include foreground/background transitions, manual disconnect, fresh-data requirements after resume, device selection, expiry and endpoint validation. The existing MQTT integration fixture exercises the reused transport on macOS. These checks do not replace an iOS SDK build and a physical-device test.
+
 ## Features
 
 - Full-screen floor plan, detailed house view, devices, room comparisons, events and receiver status.
